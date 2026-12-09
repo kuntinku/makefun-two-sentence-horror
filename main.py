@@ -54,6 +54,8 @@ def check_story():
         )
     if text.count(".") != 2:
         sys.exit("error: story must be exactly two sentences")
+    if "\n" in STORY or "\r" in STORY:
+        sys.exit("error: story must not contain a newline")
     if not re.search(r"\.\s", text) or not text.endswith("."):
         sys.exit("error: story must end with a full stop")
 
